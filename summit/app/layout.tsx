@@ -20,7 +20,11 @@ export const metadata = {
   description: "Meet your future here — NORSTEC Summit, Trondheim Spektrum, 12 March 2027.",
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({
+                                     children,
+                                   }: {
+  children: React.ReactNode;
+}) {
   return (
       <html lang="en" className={`${jost.variable} ${spaceMono.variable}`}>
       <body>{children}</body>
