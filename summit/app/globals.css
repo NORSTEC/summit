@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces & signal */
+  --color-void: #0e0a1a;
+  --color-void-2: #150f26;
+  --color-paper: #f4eedd;
+
+  /* Paper tints — text & structure */
+  --color-dim: rgba(244, 238, 221, 0.6);
+  --color-faint: rgba(244, 238, 221, 0.3);
+  --color-line: rgba(244, 238, 221, 0.12);
+
+  /* Accents — one per track */
+  --color-blue: #5570f2;    /* Keynotes */
+  --color-emerald: #22b67f; /* Expo */
+  --color-pink: #ff7ea8;    /* Panels + footer */
+  --color-acid: #d8f24a;    /* Networking + interaction */
+
+  /* Liquid glass */
+  --color-glass: rgba(244, 238, 221, 0.07);
+  --color-glass-brd: rgba(244, 238, 221, 0.18);
+
+  /* Type — next/font sets --font-jost / --font-space-mono on <html> */
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Ambient rotation for the hero glow → animate-drift */
+  --animate-drift: drift 42s linear infinite;
+}
+
+@keyframes drift {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Base defaults (Tailwind's preflight handles resets) --------- */
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--color-void);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection { background: var(--color-acid); color: var(--color-void); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+/* Reusable liquid-glass controls for the rest of the site ----- */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    padding: 14px 28px;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--color-paper);
+    background: var(--color-glass);
+    border: 1px solid var(--color-glass-brd);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.22),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+            0 6px 22px rgba(0, 0, 0, 0.28);
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .btn:hover { background: rgba(244, 238, 221, 0.16); transform: translateY(-1px); }
+  .btn:focus-visible { outline: 2px solid var(--color-acid); outline-offset: 3px; }
+  .btn svg { width: 15px; height: 15px; }
+
+  .btn--primary {
+    color: var(--color-void);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(244, 238, 221, 0.82));
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 26px rgba(0, 0, 0, 0.3);
+  }
+
+  .gbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 54px;
+    padding: 0 22px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+    color: var(--color-paper);
+    background: rgba(20, 15, 38, 0.42);
+    border: 1px solid var(--color-glass-brd);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 32px rgba(0, 0, 0, 0.4);
+  }
+}
