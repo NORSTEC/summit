@@ -6,7 +6,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 // original hero button exactly. Layout-only classes (width, margins) are meant
 // to be passed in via `className` per use rather than baked in here.
 const BASE_CLASS =
-    "inline-flex items-center gap-[10px] rounded-full border border-glass-brd bg-glass px-[26px] py-[14px] font-sans text-[0.92rem] font-normal tracking-[0.04em] text-paper no-underline shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-1px_0_rgba(0,0,0,0.12),0_6px_22px_rgba(0,0,0,0.28)] backdrop-blur-[16px] backdrop-saturate-[1.6] transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-[rgba(244,238,221,0.16)] focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)] disabled:pointer-events-none disabled:opacity-50";
+    "inline-flex cursor-pointer items-center gap-[10px] rounded-full border border-glass-brd bg-glass px-[26px] py-[14px] font-sans text-[0.92rem] font-normal tracking-[0.04em] text-paper no-underline shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-1px_0_rgba(0,0,0,0.12),0_6px_22px_rgba(0,0,0,0.28)] backdrop-blur-[16px] backdrop-saturate-[1.6] transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-[rgba(244,238,221,0.16)] focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)] disabled:pointer-events-none disabled:opacity-50";
 
 function ArrowIcon() {
     return (
