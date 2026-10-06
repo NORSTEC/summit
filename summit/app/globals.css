@@ -53,6 +53,11 @@
   }
 }
 
+/* The contact form carries the reCAPTCHA disclosure and Google links. */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
 /* Reusable liquid-glass controls for the rest of the site ----- */
 @layer components {
   .contact-input {
