@@ -47,7 +47,7 @@ type GlassButtonProps = AnchorProps | ButtonProps;
 
 /**
  * Reusable glass pill.
- *   <GlassButton href="#newsletter">Sign up for the newsletter</GlassButton>
+ *   <GlassButton href="#contact">Contact us</GlassButton>
  *   <GlassButton onClick={openMenu} showArrow={false}>Menu</GlassButton>
  *   <GlassButton type="submit" className="w-full justify-center">Submit</GlassButton>
  */

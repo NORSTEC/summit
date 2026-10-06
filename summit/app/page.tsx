@@ -1,7 +1,11 @@
 import Hero from "@/components/landing/Hero";
+import ContactSection from "@/components/contact/ContactSection";
 
 export default function Home() {
   return (
-    <Hero></Hero>
+    <main>
+      <Hero />
+      <ContactSection />
+    </main>
   );
 }
