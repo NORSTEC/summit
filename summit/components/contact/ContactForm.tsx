@@ -117,7 +117,7 @@ export default function ContactForm() {
         <div ref={feedbackRef} tabIndex={-1} role="status" className="space-y-4 py-6 focus:outline-none">
           <h3 className="text-2xl font-normal">Message sent</h3>
           <p className="text-base leading-relaxed text-paper/80">
-            Thanks for getting in touch. The NORSTEC team will reply by email.
+            Thanks for getting in touch! The SUMMIT team, will reply by email
           </p>
         </div>
       ) : (
