@@ -10,12 +10,6 @@ interface CountdownUnit {
     label: string;
 }
 
-const GRAIN_STYLE: React.CSSProperties = {
-    backgroundImage:
-        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-    backgroundSize: "140px 140px",
-};
-
 export default function Hero() {
     const [remainingMs, setRemainingMs] = useState<number | null>(null);
 
@@ -38,26 +32,12 @@ export default function Hero() {
     ];
 
     return (
-        // NOTE: no bg-* here. The dark gradient now lives on the -z-20 backdrop
-        // in layout.tsx, so this section stays transparent and the heatmap
-        // canvas (-z-10) shows through it.
         <section
             className="relative isolate min-h-[100svh] overflow-hidden font-sans font-light tracking-[0.01em] text-paper"
         >
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-1/2 top-[52%] z-0 h-[min(74vw,760px)] w-[min(74vw,760px)] -translate-x-1/2 -translate-y-1/2 opacity-50 blur-[64px] mix-blend-screen animate-drift motion-reduce:animate-none bg-[radial-gradient(closest-side_at_40%_46%,rgba(34,182,127,0.9),transparent_70%),radial-gradient(closest-side_at_63%_40%,rgba(216,242,74,0.7),transparent_66%),radial-gradient(closest-side_at_57%_63%,rgba(255,126,168,0.7),transparent_68%)]"
-            />
-
-            <div
-                aria-hidden="true"
-                style={GRAIN_STYLE}
-                className="pointer-events-none absolute inset-0 z-[2] opacity-[0.16] mix-blend-overlay"
-            />
-
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(120%_100%_at_50%_42%,transparent_52%,rgba(0,0,0,0.5))]"
             />
 
             <div className="relative z-[3] flex min-h-[100svh] flex-col">
@@ -72,7 +52,7 @@ export default function Hero() {
                                 {index > 0 && (
                                     <span
                                         aria-hidden="true"
-                                        className="mt-[0.12em] font-mono text-[clamp(2rem,6.5vw,4rem)] leading-none text-faint max-[520px]:self-center"
+                                        className="mt-[0.12em] font-mono text-[clamp(2rem,6.5vw,4rem)] leading-none text-faint max-[520px]:hidden"
                                     >
                     :
                   </span>
@@ -93,7 +73,7 @@ export default function Hero() {
                         Summit <span className="font-light text-dim">2027</span>
                     </h1>
 
-                    <GlassButton href="#newsletter">Sign up for the newsletter</GlassButton>
+                    <GlassButton href="#contact">Contact us</GlassButton>
                 </div>
             </div>
         </section>
