@@ -214,7 +214,7 @@ export const ABOUT = {
 };
 
 // ---------------------------------------------------------------------------
-// FAQ — email addresses in answers are turned into links automatically.
+// FAQ — email addresses become links automatically; write other links as [text](https://…).
 // ---------------------------------------------------------------------------
 
 export interface FaqItem {
@@ -276,7 +276,7 @@ export const FAQ: FaqItem[] = [
   {
     question: "How can I stay updated on the latest information about the summit?",
     answer: [
-      "For the most up-to-date information, please regularly check the official NORSTEC website and our social media channels. We are especially active on Instagram and LinkedIn, where we share updates and publish regular newsletters.",
+      "All updates about NORSTEC Summit 2027 are published here on summit.norstec.no. We also share news and announcements on [Instagram](https://www.instagram.com/norstecsummit/) and [LinkedIn](https://www.linkedin.com/company/norstec-summit) – follow us there so you don’t miss anything.",
     ],
   },
   {

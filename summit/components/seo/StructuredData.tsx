@@ -1,6 +1,7 @@
 import { FAQ, VIDEO } from "@/content/summit";
 import { SITE_URL } from "@/config/summit";
 import { SITE_DESCRIPTION, SOCIAL_LINKS, SUMMIT_EMAIL } from "@/config/seo";
+import { plainText } from "@/components/ui/RichText";
 
 // schema.org data for Google: the event itself (date, venue, organizer),
 // the Summit as an organization, and the FAQ.
@@ -52,7 +53,7 @@ const faq = {
   mainEntity: FAQ.map((item) => ({
     "@type": "Question",
     name: item.question,
-    acceptedAnswer: { "@type": "Answer", text: item.answer.join(" ") },
+    acceptedAnswer: { "@type": "Answer", text: plainText(item.answer.join(" ")) },
   })),
 };
 
