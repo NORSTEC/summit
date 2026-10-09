@@ -1,0 +1,53 @@
+/* eslint-disable @next/next/no-img-element -- images come from an external CDN with their own sizing */
+import { imageUrl, type TeamMember } from "@/content/summit";
+
+const ICON_LINK =
+  "liquid-glass flex h-9 w-9 items-center justify-center rounded-full text-paper/80 transition-[color,transform] duration-300 hover:-translate-y-px hover:text-emerald focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)]";
+
+/**
+ * Glass team card: photo, name, role and round mail/LinkedIn links.
+ * `decorative` is for the duplicated copies in the looping carousel (hidden from
+ * screen readers and the tab order).
+ */
+export default function TeamCard({ member, decorative = false }: { member: TeamMember; decorative?: boolean }) {
+  const tabIndex = decorative ? -1 : undefined;
+  return (
+    <article className="liquid-glass rounded-[24px] p-2">
+      <img
+        src={imageUrl(member.image, "w=540&h=720&fit=crop")}
+        alt={decorative ? "" : `Photo of ${member.name}`}
+        width={540}
+        height={720}
+        loading="lazy"
+        draggable={false}
+        className="aspect-[3/4] w-full rounded-[16px] object-cover"
+      />
+      <div className="px-3 pb-3 pt-4">
+        <h3 className="text-lg font-light leading-snug">{member.name}</h3>
+        <p className="mt-0.5 text-sm font-extralight text-paper/70">{member.role}</p>
+        <div className="mt-4 flex gap-2">
+          <a href={`mailto:${member.email}`} className={ICON_LINK} tabIndex={tabIndex} aria-label={`Email ${member.name}`} title={member.email}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="h-4 w-4">
+              <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+              <path d="m4 7.5 8 5.5 8-5.5" />
+            </svg>
+          </a>
+          {member.linkedin && (
+            <a
+              href={member.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={ICON_LINK}
+              tabIndex={tabIndex}
+              aria-label={`${member.name} on LinkedIn`}
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-[15px] w-[15px]">
+                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z" />
+              </svg>
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

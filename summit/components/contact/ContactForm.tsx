@@ -21,7 +21,7 @@ const RECAPTCHA_ACTION = "summit_contact";
 const MAX_MESSAGE_LENGTH = 1000;
 
 const INPUT_CLASS =
-  "contact-input w-full rounded-xl border border-glass-brd bg-glass px-4 py-3.5 text-base font-normal text-paper transition-colors placeholder:text-paper/60 hover:border-paper/40 focus:border-paper focus:outline-none disabled:opacity-60";
+  "contact-input w-full rounded-xl border border-[rgba(244,238,221,0.14)] bg-[rgba(244,238,221,0.035)] px-4 py-3.5 text-base font-normal text-paper transition-colors placeholder:text-paper/60 hover:border-paper/40 focus:border-paper focus:outline-none disabled:opacity-60";
 const LABEL_CLASS = "flex flex-col gap-2 text-sm font-normal text-paper";
 
 function getRecaptchaToken(siteKey: string): Promise<string> {
@@ -102,7 +102,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="contact-panel rounded-2xl border border-glass-brd bg-glass p-6 backdrop-blur-[16px] backdrop-saturate-[1.6] sm:p-8">
+    <div className="contact-panel liquid-glass rounded-[24px] p-6 sm:p-8">
       {isConfigured && (
         <Script
           id="summit-recaptcha"

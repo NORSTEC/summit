@@ -27,6 +27,22 @@
 
   /* Ambient rotation for the hero glow → animate-drift */
   --animate-drift: drift 42s linear infinite;
+
+  /* Gentle up/down nudge for the scroll arrow in the hero → animate-nudge */
+  --animate-nudge: nudge 1.8s ease-in-out infinite;
+
+  /* Credits modal entrance → animate-dialog-in */
+  --animate-dialog-in: dialog-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; scale: 0.97; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@keyframes nudge {
+  0%, 100% { translate: 0 -2px; }
+  50%      { translate: 0 4px; }
 }
 
 @keyframes drift {
@@ -66,7 +82,7 @@
   }
 
   .contact-link:hover {
-    color: var(--color-acid);
+    color: var(--color-emerald);
   }
 
   .contact-link:focus-visible {
@@ -128,5 +144,79 @@
     backdrop-filter: blur(22px) saturate(170%);
     -webkit-backdrop-filter: blur(22px) saturate(170%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Horizontal scroll tracks (team carousel) ------------------- */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Full-bleed track whose first item lines up with the 1160px container. */
+@utility bleed-x {
+  --gutter: clamp(20px, 4vw, 40px);
+  padding-inline: max(var(--gutter), calc((100% - 1160px) / 2 + var(--gutter)));
+  scroll-padding-inline: max(var(--gutter), calc((100% - 1160px) / 2 + var(--gutter)));
+}
+
+/* Liquid glass panels — the same recipe as the glass buttons, plus a light-catching edge.
+   Used on cards, forms and the video controls. */
+@utility liquid-glass {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, rgba(244, 238, 221, 0.12), rgba(244, 238, 221, 0.04));
+  border: 1px solid rgba(244, 238, 221, 0.14);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.3),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+          inset 0 0 28px rgba(255, 255, 255, 0.05),
+          0 12px 40px rgba(0, 0, 0, 0.35);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.06) 32%, rgba(255, 255, 255, 0.02) 62%, rgba(255, 255, 255, 0.28));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Same liquid glass, but with a dark tint underneath so it stays readable
+   when it floats over the video, photos or bright parts of the page (mobile menu button). */
+@utility liquid-glass-strong {
+  position: relative;
+  isolation: isolate;
+  background:
+          linear-gradient(180deg, rgba(244, 238, 221, 0.16), rgba(244, 238, 221, 0.05)),
+          rgba(14, 10, 26, 0.55);
+  border: 1px solid rgba(244, 238, 221, 0.2);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.32),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+          0 8px 28px rgba(0, 0, 0, 0.45);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0.03) 62%, rgba(255, 255, 255, 0.3));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
   }
 }

@@ -1,6 +1,11 @@
 import { Jost, Space_Mono } from "next/font/google";
 import "./globals.css";
+import type { Metadata, Viewport } from "next";
 import HeatmapBackground from "@/components/heatmap/HeatmapBackground";
+import Footer from "@/components/footer/Footer";
+import MobileMenu from "@/components/menu/MobileMenu";
+import { SUMMIT_DATE } from "@/config/summit";
+import { ROOT_METADATA, SITE_DESCRIPTION, pageMetadata } from "@/config/seo";
 
 const jost = Jost({
   subsets: ["latin"],
@@ -22,10 +27,33 @@ const GRAIN_STYLE: React.CSSProperties = {
   backgroundSize: "140px 140px",
 };
 
-export const metadata = {
-  title: "NORSTEC Summit 2027",
-  description: "Meet your future here — NORSTEC Summit, Trondheim Spektrum, 12 March 2027.",
+// Rebuild the metadata at most once an hour so the day count in the title stays current.
+export const revalidate = 3600;
+
+export const viewport: Viewport = {
+  themeColor: "#141a3a",
+  colorScheme: "dark",
 };
+
+export function generateMetadata(): Metadata {
+  const MS_PER_DAY = 1000 * 60 * 60 * 24;
+  const msLeft = SUMMIT_DATE.getTime() - Date.now();
+  // Same count as the hero timer: whole days left (rounded down); "Today!" on the day itself.
+  const days = Math.max(0, Math.floor(msLeft / MS_PER_DAY));
+  const isToday = msLeft <= 0 && msLeft > -MS_PER_DAY;
+  const title = isToday ? "Today! | NORSTEC Summit 2027" : `${days} Days | NORSTEC Summit 2027`;
+
+  return {
+    ...ROOT_METADATA,
+    // The browser tab counts down; link previews get a stable title.
+    ...pageMetadata({
+      title,
+      description: SITE_DESCRIPTION,
+      path: "/",
+      shareTitle: "NORSTEC Summit 2027 · 11 March, Trondheim Spektrum",
+    }),
+  };
+}
 
 export default function RootLayout({
                                      children,
@@ -33,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
     return (
-        <html lang="en" className={`${jost.variable} ${spaceMono.variable}`}>
+        <html lang="en" data-scroll-behavior="smooth" className={`${jost.variable} ${spaceMono.variable}`}>
         <body className="relative isolate min-h-svh bg-[var(--color-void)]">
 
         <div
@@ -49,6 +77,8 @@ export default function RootLayout({
         <HeatmapBackground />
         <div className="relative z-0">
             {children}
+            <Footer />
+            <MobileMenu />
         </div>
         </body>
         </html>
