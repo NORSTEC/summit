@@ -1,0 +1,11 @@
+import type { ReactNode } from "react";
+import { BODY, CONTAINER, SECTION } from "@/components/ui/layout";
+
+export default function PageIntro({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
+  return (
+    <div className={`${CONTAINER} ${SECTION}`}>
+      <h1 aria-label={`${label}: ${title}`} className="text-[clamp(2.2rem,4.6vw,3.8rem)] font-light leading-[1.08]">{title}</h1>
+      {children && <div className={`mt-6 space-y-5 ${BODY}`}>{children}</div>}
+    </div>
+  );
+}

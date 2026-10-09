@@ -2,7 +2,9 @@
 
 import { Fragment, useEffect, useState } from "react";
 import GlassButton from "@/components/buttons/GlassButton";
-import { ARCHIVE_2026_URL, SUMMIT_DATE } from "@/config/summit";
+import ArrowIcon from "@/components/ui/ArrowIcon";
+import Dot from "@/components/ui/Dot";
+import { ARCHIVE_2026_URL, SUMMIT_DATE, SUMMIT_DATE_LABEL } from "@/config/summit";
 
 const TARGET_TIME = SUMMIT_DATE.getTime();
 
@@ -43,9 +45,15 @@ export default function Hero() {
 
             <div className="relative z-[3] flex min-h-[100svh] flex-col">
                 <div className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col items-start justify-center gap-[clamp(26px,4.5vh,52px)] px-[clamp(20px,4vw,40px)] pb-[9vh] pt-[6vh]">
+                    <div className="flex flex-col gap-4">
+                    <p className="text-lg font-extralight text-paper/80 sm:text-xl">
+                        {SUMMIT_DATE_LABEL}
+                        <Dot />
+                        Trondheim Spektrum
+                    </p>
                     <div
                         role="timer"
-                        aria-label="Countdown to 12 March 2027"
+                        aria-label={`Countdown to ${SUMMIT_DATE_LABEL}`}
                         className="flex flex-wrap items-start gap-[clamp(10px,2.6vw,26px)]"
                     >
                         {countdownUnits.map((unit, index) => (
@@ -62,12 +70,14 @@ export default function Hero() {
                   <span className="font-mono text-[clamp(2.4rem,8.5vw,5.2rem)] font-normal leading-none tracking-[0.02em] tabular-nums">
                     {unit.value}
                   </span>
-                                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.24em] text-dim">
+                                    <span className="text-sm font-extralight text-paper/70">
                     {unit.label}
                   </span>
                                 </div>
                             </Fragment>
                         ))}
+                    </div>
+
                     </div>
 
                     <h1 className="m-0 font-sans text-[clamp(2.8rem,12vw,8.4rem)] font-extralight uppercase leading-[0.92] tracking-[0.01em]">
@@ -79,6 +89,16 @@ export default function Hero() {
                         <GlassButton href={ARCHIVE_2026_URL}>See Summit 2026</GlassButton>
                     </div>
                 </div>
+            </div>
+            {/* Scroll cue → the menu below the video */}
+            <div className="absolute inset-x-0 bottom-[clamp(20px,4vh,40px)] z-[4] flex justify-center">
+                <a
+                    href="#menu"
+                    aria-label="Scroll down to the menu"
+                    className="liquid-glass flex h-12 w-12 items-center justify-center rounded-full text-paper transition-transform duration-300 hover:-translate-y-px focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)]"
+                >
+                    <ArrowIcon className="h-[15px] w-[15px] rotate-90 animate-nudge motion-reduce:animate-none" />
+                </a>
             </div>
         </section>
     );

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import ArrowIcon from "@/components/ui/ArrowIcon";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 // The full glass pill style, kept in one place so every instance matches the
@@ -8,20 +10,6 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 const BASE_CLASS =
     "inline-flex cursor-pointer items-center gap-[10px] rounded-full border border-glass-brd bg-glass px-[26px] py-[14px] font-sans text-[0.92rem] font-normal tracking-[0.04em] text-paper no-underline shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-1px_0_rgba(0,0,0,0.12),0_6px_22px_rgba(0,0,0,0.28)] backdrop-blur-[16px] backdrop-saturate-[1.6] transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-[rgba(244,238,221,0.16)] focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)] disabled:pointer-events-none disabled:opacity-50";
 
-function ArrowIcon() {
-    return (
-        <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            aria-hidden="true"
-            className="h-[15px] w-[15px]"
-        >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-    );
-}
 
 interface CommonProps {
     children: ReactNode;
@@ -68,6 +56,14 @@ export default function GlassButton({
 
     if ("href" in rest && rest.href !== undefined) {
         const anchorProps = rest as AnchorProps;
+        // Internal pages go through next/link: client-side navigation, straight to any #hash.
+        if (anchorProps.href.startsWith("/") && !anchorProps.href.startsWith("//")) {
+            return (
+                <Link className={classes} {...anchorProps}>
+                    {content}
+                </Link>
+            );
+        }
         return (
             <a className={classes} {...anchorProps}>
                 {content}
