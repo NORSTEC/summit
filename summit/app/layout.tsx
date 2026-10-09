@@ -1,6 +1,8 @@
 import { Jost, Space_Mono } from "next/font/google";
 import "./globals.css";
+import type { Metadata } from "next";
 import HeatmapBackground from "@/components/heatmap/HeatmapBackground";
+import { SITE_URL, SUMMIT_DATE } from "@/config/summit";
 
 const jost = Jost({
   subsets: ["latin"],
@@ -22,10 +24,36 @@ const GRAIN_STYLE: React.CSSProperties = {
   backgroundSize: "140px 140px",
 };
 
-export const metadata = {
-  title: "NORSTEC Summit 2027",
-  description: "Meet your future here — NORSTEC Summit, Trondheim Spektrum, 12 March 2027.",
-};
+const DESCRIPTION =
+  "Meet your future here — NORSTEC Summit, Trondheim Spektrum, 12 March 2027.";
+
+// Rebuild the metadata at most once an hour so the day count in the title stays current.
+export const revalidate = 3600;
+
+export function generateMetadata(): Metadata {
+  const MS_PER_DAY = 1000 * 60 * 60 * 24;
+  const days = Math.max(0, Math.ceil((SUMMIT_DATE.getTime() - Date.now()) / MS_PER_DAY));
+  const title = days === 0 ? "Today! | NORSTEC Summit 2027" : `${days} Days | NORSTEC Summit 2027`;
+
+  return {
+    title,
+    description: DESCRIPTION,
+    metadataBase: new URL(SITE_URL),
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      siteName: "NORSTEC Summit",
+      title,
+      description: DESCRIPTION,
+      url: "/",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: DESCRIPTION,
+    },
+  };
+}
 
 export default function RootLayout({
                                      children,

@@ -2,8 +2,9 @@
 
 import { Fragment, useEffect, useState } from "react";
 import GlassButton from "@/components/buttons/GlassButton";
+import { ARCHIVE_2026_URL, SUMMIT_DATE } from "@/config/summit";
 
-const TARGET_TIME = new Date("2027-03-12T00:00:00+01:00").getTime();
+const TARGET_TIME = SUMMIT_DATE.getTime();
 
 interface CountdownUnit {
     value: string;
@@ -73,7 +74,10 @@ export default function Hero() {
                         Summit <span className="font-light text-dim">2027</span>
                     </h1>
 
-                    <GlassButton href="#contact">Contact us</GlassButton>
+                    <div className="flex flex-col items-start gap-3">
+                        <GlassButton href="#contact">Contact us</GlassButton>
+                        <GlassButton href={ARCHIVE_2026_URL}>See Summit 2026</GlassButton>
+                    </div>
                 </div>
             </div>
         </section>
