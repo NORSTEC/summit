@@ -1,28 +1,31 @@
 /* eslint-disable @next/next/no-img-element -- images come from an external CDN with their own sizing */
 import { imageUrl, type TeamMember } from "@/content/summit";
 
+// Round liquid-glass icon buttons, like the other buttons on the site.
 const ICON_LINK =
   "liquid-glass flex h-9 w-9 items-center justify-center rounded-full text-paper/80 transition-[color,transform] duration-300 hover:-translate-y-px hover:text-emerald focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)]";
 
 /**
- * Glass team card: photo, name, role and round mail/LinkedIn links.
+ * Team card: square photo, name, role and round glass mail/LinkedIn buttons.
+ * Spacing and any dividers come from the parent (carousel / credits modal).
  * `decorative` is for the duplicated copies in the looping carousel (hidden from
  * screen readers and the tab order).
  */
 export default function TeamCard({ member, decorative = false }: { member: TeamMember; decorative?: boolean }) {
   const tabIndex = decorative ? -1 : undefined;
   return (
-    <article className="liquid-glass rounded-[24px] p-2">
+    <article className="h-full">
       <img
-        src={imageUrl(member.image, "w=540&h=720&fit=crop")}
+        src={imageUrl(member.image, "w=600&h=600&fit=crop")}
         alt={decorative ? "" : `Photo of ${member.name}`}
-        width={540}
-        height={720}
+        width={600}
+        height={600}
         loading="lazy"
+        decoding="async"
         draggable={false}
-        className="aspect-[3/4] w-full rounded-[16px] object-cover"
+        className="aspect-square w-full bg-[rgba(244,238,221,0.05)] object-cover"
       />
-      <div className="px-3 pb-3 pt-4">
+      <div className="pt-4">
         <h3 className="text-lg font-light leading-snug">{member.name}</h3>
         <p className="mt-0.5 text-sm font-extralight text-paper/70">{member.role}</p>
         <div className="mt-4 flex gap-2">

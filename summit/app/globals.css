@@ -220,3 +220,12 @@
     pointer-events: none;
   }
 }
+
+/* Performance: inside the moving team carousel, skip the backdrop blur on the glass
+   icon buttons. Behind them is only the smooth page gradient, so they look the same —
+   but a moving backdrop-filter is recomputed every frame (66 buttons) and makes the
+   carousel stutter. Unlayered on purpose so it wins over the utilities. */
+[data-carousel] .liquid-glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

@@ -116,18 +116,24 @@ export default function HeatmapBackground() {
             return !!element && !!element.closest("[data-heatmap-exclude]");
         };
 
+        let animationFrameId = 0;
+        let running = false;
+        let canvasHasContent = false;
+        let pendingCheck = false; // run the exclusion hit-test once per frame, not per event
+
         /** Records where the user last touched/moved, in viewport coordinates. */
         const warmAt = (clientX: number, clientY: number) => {
             pointer.x = clientX;
             pointer.y = clientY;
             pointer.lastMoveTime = performance.now();
+            pendingCheck = true;
+            start();
         };
 
         // Mouse and pen go through pointer events; touch is handled separately
         // below so the page can still scroll while a finger paints heat.
         const handlePointerMove = (event: PointerEvent) => {
             if (event.pointerType === "touch") return;
-            if (isExcluded(event.clientX, event.clientY)) return;
             warmAt(event.clientX, event.clientY);
         };
 
@@ -136,13 +142,24 @@ export default function HeatmapBackground() {
         const handleTouchMove = (event: TouchEvent) => {
             const touch = event.touches[0];
             if (!touch) return;
-            if (isExcluded(touch.clientX, touch.clientY)) return;
             warmAt(touch.clientX, touch.clientY);
         };
 
         /** Adds heat to cells under the pointer, but only while it is moving. */
+        function start() {
+            if (running) return;
+            running = true;
+            animationFrameId = requestAnimationFrame(renderFrame);
+        }
+
+        let pointerExcluded = false;
         const depositHeat = () => {
             if (performance.now() - pointer.lastMoveTime > MOVE_IDLE_MS) return;
+            if (pendingCheck) {
+                pendingCheck = false;
+                pointerExcluded = isExcluded(pointer.x, pointer.y);
+            }
+            if (pointerExcluded) return;
 
             const pointerColumn = pointer.x / CELL_SIZE;
             const pointerRow = pointer.y / CELL_SIZE;
@@ -168,11 +185,29 @@ export default function HeatmapBackground() {
             }
         };
 
-        let animationFrameId = 0;
-
+        // Performance: the canvas is full-screen with a CSS blur and a blend mode, so every
+        // redraw makes the GPU re-blur and re-blend the whole screen. We therefore only redraw
+        // while there is heat, and stop the loop completely once everything has cooled down —
+        // otherwise every other animation on the page (carousel, scrolling, video) stutters.
         const renderFrame = () => {
             depositHeat();
+            const pointerIdle = performance.now() - pointer.lastMoveTime > MOVE_IDLE_MS;
+
+            if (activeCells.size === 0) {
+                if (canvasHasContent) {
+                    context.clearRect(0, 0, width, height);
+                    canvasHasContent = false;
+                }
+                if (pointerIdle) {
+                    running = false; // sleep until the pointer moves again
+                    return;
+                }
+                animationFrameId = requestAnimationFrame(renderFrame);
+                return;
+            }
+
             context.clearRect(0, 0, width, height);
+            canvasHasContent = true;
 
             for (const index of activeCells) {
                 const heat = heatGrid[index] * COOL_PER_FRAME;
@@ -198,13 +233,13 @@ export default function HeatmapBackground() {
         };
 
         resizeCanvas();
-        animationFrameId = requestAnimationFrame(renderFrame);
 
         window.addEventListener("resize", resizeCanvas);
         window.addEventListener("pointermove", handlePointerMove);
         window.addEventListener("touchmove", handleTouchMove, { passive: true });
 
         return () => {
+            running = false;
             cancelAnimationFrame(animationFrameId);
             window.removeEventListener("resize", resizeCanvas);
             window.removeEventListener("pointermove", handlePointerMove);
