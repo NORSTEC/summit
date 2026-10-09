@@ -3,6 +3,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import HeatmapBackground from "@/components/heatmap/HeatmapBackground";
 import Footer from "@/components/footer/Footer";
+import MobileMenu from "@/components/menu/MobileMenu";
 import { SUMMIT_DATE } from "@/config/summit";
 import { ROOT_METADATA, SITE_DESCRIPTION, pageMetadata } from "@/config/seo";
 
@@ -77,6 +78,7 @@ export default function RootLayout({
         <div className="relative z-0">
             {children}
             <Footer />
+            <MobileMenu />
         </div>
         </body>
         </html>

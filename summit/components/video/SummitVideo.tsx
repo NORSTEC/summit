@@ -36,7 +36,7 @@ export default function SummitVideo() {
   }
 
   return (
-    <section aria-label={VIDEO.title} className="relative">
+    <section id="video" aria-label={VIDEO.title} className="relative">
       <div className="relative aspect-video max-h-[100svh] w-full overflow-hidden bg-void">
         <video
           ref={videoRef}

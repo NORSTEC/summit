@@ -24,15 +24,16 @@ export default function SiteMenu({ active, includeHome = false }: { active?: str
                 <span
                   className={`${CONTAINER} block`}
                 >
-                  {/* On wide screens the star hangs in the margin so the text lines up with the content. */}
-                  <span className="grid grid-cols-[clamp(2.25rem,6vw,4.5rem)_1fr] items-center py-[clamp(2px,0.6vw,8px)] xl:-ml-[4.5rem]">
+                  {/* Text always lines up with the content. Below xl the star sits at the right end
+                      of the row; on wide screens it hangs in the left margin. */}
+                  <span className="flex items-center justify-between gap-2 py-3.5 md:py-[clamp(4px,0.8vw,8px)] xl:-ml-[4.5rem] xl:grid xl:grid-cols-[4.5rem_1fr] xl:justify-normal xl:gap-0">
                   <Sparkle
-                    className={`h-auto w-[clamp(1.4rem,3.4vw,2.8rem)] text-emerald transition-opacity duration-[160ms] ease-[ease] ${
+                    className={`order-2 h-auto w-[clamp(1.75rem,7vw,2.8rem)] shrink-0 text-emerald xl:order-1 transition-opacity duration-[160ms] ease-[ease] ${
                       isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
                     }`}
                   />
                   <span
-                    className={`inline-block w-fit origin-bottom-left text-[clamp(2.4rem,8.4vw,6.2rem)] font-extralight uppercase leading-[1.08] tracking-[0.01em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-visible:underline group-focus-visible:decoration-acid group-focus-visible:decoration-1 group-focus-visible:underline-offset-8 motion-reduce:transition-none ${
+                    className={`order-1 inline-block w-fit origin-bottom-left text-[clamp(2.25rem,10vw,6.2rem)] xl:order-2 font-extralight uppercase leading-[1.08] tracking-[0.01em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-visible:underline group-focus-visible:decoration-acid group-focus-visible:decoration-1 group-focus-visible:underline-offset-8 motion-reduce:transition-none ${
                       isActive ? "-skew-x-12" : "group-hover:-skew-x-12 group-focus-visible:-skew-x-12"
                     }`}
                   >

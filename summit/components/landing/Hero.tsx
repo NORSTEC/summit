@@ -44,7 +44,7 @@ export default function Hero() {
             />
 
             <div className="relative z-[3] flex min-h-[100svh] flex-col">
-                <div className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col items-start justify-center gap-[clamp(26px,4.5vh,52px)] px-[clamp(20px,4vw,40px)] pb-[9vh] pt-[6vh]">
+                <div className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col items-start justify-center gap-[clamp(26px,4.5vh,52px)] px-[clamp(20px,4vw,40px)] pb-10 pt-24 md:pb-[9vh] md:pt-[6vh]">
                     <div className="flex flex-col gap-4">
                     <p className="text-lg font-extralight text-paper/80 sm:text-xl">
                         {SUMMIT_DATE_LABEL}
@@ -54,7 +54,7 @@ export default function Hero() {
                     <div
                         role="timer"
                         aria-label={`Countdown to ${SUMMIT_DATE_LABEL}`}
-                        className="flex flex-wrap items-start gap-[clamp(10px,2.6vw,26px)]"
+                        className="grid w-full grid-cols-4 gap-2 min-[521px]:flex min-[521px]:w-auto min-[521px]:flex-wrap min-[521px]:items-start min-[521px]:gap-[clamp(10px,2.6vw,26px)]"
                     >
                         {countdownUnits.map((unit, index) => (
                             <Fragment key={unit.label}>
@@ -66,8 +66,8 @@ export default function Hero() {
                     :
                   </span>
                                 )}
-                                <div className="flex flex-col items-center gap-3">
-                  <span className="font-mono text-[clamp(2.4rem,8.5vw,5.2rem)] font-normal leading-none tracking-[0.02em] tabular-nums">
+                                <div className="flex flex-col items-center gap-2 min-[521px]:gap-3">
+                  <span className="font-mono text-[clamp(2.4rem,11vw,5.2rem)] min-[521px]:text-[clamp(2.4rem,8.5vw,5.2rem)] font-normal leading-none tracking-[0.02em] tabular-nums">
                     {unit.value}
                   </span>
                                     <span className="text-sm font-extralight text-paper/70">
@@ -90,15 +90,21 @@ export default function Hero() {
                     </div>
                 </div>
             </div>
-            {/* Scroll cue → the menu below the video */}
+            {/* Scroll cue → the video on phones, the menu below the video from md up */}
             <div className="absolute inset-x-0 bottom-[clamp(20px,4vh,40px)] z-[4] flex justify-center">
-                <a
-                    href="#menu"
-                    aria-label="Scroll down to the menu"
-                    className="liquid-glass flex h-12 w-12 items-center justify-center rounded-full text-paper transition-transform duration-300 hover:-translate-y-px focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)]"
-                >
-                    <ArrowIcon className="h-[15px] w-[15px] rotate-90 animate-nudge motion-reduce:animate-none" />
-                </a>
+                {[
+                    { href: "#video", label: "Scroll down", className: "flex md:hidden" },
+                    { href: "#menu", label: "Scroll down to the menu", className: "hidden md:flex" },
+                ].map((cue) => (
+                    <a
+                        key={cue.href}
+                        href={cue.href}
+                        aria-label={cue.label}
+                        className={`liquid-glass ${cue.className} h-12 w-12 items-center justify-center rounded-full text-paper transition-transform duration-300 hover:-translate-y-px focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)]`}
+                    >
+                        <ArrowIcon className="h-[15px] w-[15px] rotate-90 animate-nudge motion-reduce:animate-none" />
+                    </a>
+                ))}
             </div>
         </section>
     );

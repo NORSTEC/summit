@@ -13,7 +13,7 @@ export default function Home() {
       <StructuredData />
       <Hero />
       <SummitVideo />
-      <div className={SECTION}>
+      <div className={`hidden md:block ${SECTION}`}>
         <div id="menu" className="scroll-mt-[clamp(24px,6vh,64px)]">
           <SiteMenu />
         </div>
