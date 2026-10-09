@@ -15,16 +15,20 @@ export default function TeamCard({ member, decorative = false }: { member: TeamM
   const tabIndex = decorative ? -1 : undefined;
   return (
     <article className="h-full">
-      <img
-        src={imageUrl(member.image, "w=600&h=600&fit=crop")}
-        alt={decorative ? "" : `Photo of ${member.name}`}
-        width={600}
-        height={600}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-        className="aspect-square w-full bg-[rgba(244,238,221,0.05)] object-cover"
-      />
+      {member.image ? (
+        <img
+          src={imageUrl(member.image, "w=600&h=600&fit=crop")}
+          alt={decorative ? "" : `Photo of ${member.name}`}
+          width={600}
+          height={600}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="aspect-square w-full bg-[rgba(244,238,221,0.05)] object-cover"
+        />
+      ) : (
+        <InitialsTile name={member.name} />
+      )}
       <div className="pt-4">
         <h3 className="text-lg font-light leading-snug">{member.name}</h3>
         <p className="mt-0.5 text-sm font-extralight text-paper/70">{member.role}</p>
@@ -52,5 +56,23 @@ export default function TeamCard({ member, decorative = false }: { member: TeamM
         </div>
       </div>
     </article>
+  );
+}
+
+// Stand-in for people who don't want a photo: their initials, large and thin, on the
+// same soft emerald / acid / pink glow as the hero.
+function InitialsTile({ name }: { name: string }) {
+  const parts = name.split(" ").filter(Boolean);
+  const initials = `${parts[0]?.[0] ?? ""}${parts.length > 1 ? parts[parts.length - 1][0] : ""}`.toUpperCase();
+  return (
+    <div
+      aria-hidden="true"
+      className="relative flex aspect-square w-full items-center justify-center overflow-hidden bg-[#141a3a]"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_35%_40%,rgba(34,182,127,0.55),transparent_70%),radial-gradient(45%_45%_at_68%_32%,rgba(216,242,74,0.35),transparent_70%),radial-gradient(50%_50%_at_60%_72%,rgba(255,126,168,0.4),transparent_70%)] blur-[18px]" />
+      <span className="relative text-[clamp(3.5rem,9vw,5.5rem)] font-extralight uppercase tracking-[0.02em] text-paper">
+        {initials}
+      </span>
+    </div>
   );
 }
