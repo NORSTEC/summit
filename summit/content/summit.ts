@@ -45,7 +45,8 @@ export interface TeamMember {
   role: string;
   email: string;
   linkedin?: string;
-  image: string;
+  /** Photo (Sanity asset name or local path). Leave out to show an initials tile instead. */
+  image?: string;
 }
 
 export const TEAM: TeamMember[] = [
@@ -306,7 +307,7 @@ export const CREDITS: TeamMember[] = [
     role: "Design",
     email: "august.middelkoop@norstec.no",
     linkedin: "https://www.linkedin.com/in/august-solli-middelkoop/",
-    image: "bb1b029f486dbaa3cb1b121510cef564103e5383-1365x2048.jpg",
+    // No photo by request — the card shows an initials tile instead.
   },
 ];
 
