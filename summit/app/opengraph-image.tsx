@@ -35,26 +35,16 @@ export default async function OpengraphImage() {
         <div style={{ position: "absolute", left: 820, top: -160, width: 520, height: 520, display: "flex", borderRadius: 9999, background: "radial-gradient(circle at 50% 50%, rgba(216,242,74,0.28) 0%, rgba(216,242,74,0) 70%)" }} />
         <div style={{ position: "absolute", left: 760, top: 280, width: 560, height: 560, display: "flex", borderRadius: 9999, background: "radial-gradient(circle at 50% 50%, rgba(255,126,168,0.32) 0%, rgba(255,126,168,0) 70%)" }} />
 
-        <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", padding: "72px 84px" }}>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "center", gap: 40, width: "100%", padding: "72px 84px" }}>
           <div style={{ display: "flex", alignItems: "center", fontSize: 36, fontWeight: 300, color: "rgba(244,238,221,0.85)" }}>
             11 March 2027
-            <span style={{ margin: "0 18px", fontSize: 56, lineHeight: 0, color: "rgba(244,238,221,0.35)" }}>·</span>
+            <div style={{ display: "flex", width: 9, height: 9, margin: "-6px 20px 0", borderRadius: 9999, background: "rgba(244,238,221,0.4)" }} />
             Trondheim Spektrum
           </div>
 
           <div style={{ display: "flex", fontSize: 172, fontWeight: 200, letterSpacing: 2, lineHeight: 0.9 }}>
             SUMMIT
             <span style={{ marginLeft: 40, color: "rgba(244,238,221,0.6)" }}>2027</span>
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 32, fontWeight: 300 }}>
-            <div style={{ display: "flex", alignItems: "center" }}>
-              <svg width="34" height="34" viewBox="0 0 128 128" style={{ marginRight: 16 }}>
-                <path d="M64 0L75.3137 52.6863L128 64L75.3137 75.3137L64 128L52.6863 75.3137L0 64L52.6863 52.6863L64 0Z" fill="#22B67F" />
-              </svg>
-              NORSTEC
-            </div>
-            <div style={{ display: "flex", color: "rgba(244,238,221,0.7)" }}>summit.norstec.no</div>
           </div>
         </div>
       </div>
