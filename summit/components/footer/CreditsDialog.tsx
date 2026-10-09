@@ -50,10 +50,10 @@ export default function CreditsDialog() {
           // A click on the backdrop lands on the <dialog> itself.
           if (event.target === event.currentTarget) close();
         }}
-        className="m-auto max-h-[calc(100svh-32px)] w-[min(640px,calc(100vw-32px))] overflow-visible bg-transparent p-0 text-paper backdrop:bg-[rgba(14,10,26,0.55)] backdrop:backdrop-blur-[6px] open:animate-dialog-in"
+        className="m-auto max-h-[calc(100svh-32px)] w-[min(640px,calc(100vw-32px))] overflow-visible bg-transparent p-0 text-paper backdrop:bg-[rgba(14,10,26,0.82)] backdrop:backdrop-blur-[18px] open:animate-dialog-in"
       >
-        <div className="liquid-glass max-h-[calc(100svh-32px)] overflow-y-auto rounded-[28px] p-4 font-sans sm:p-6">
-          <div className="flex items-start justify-between gap-6 px-1 pb-5 pt-1">
+        <div className="max-h-[calc(100svh-32px)] overflow-y-auto border border-line p-6 font-sans sm:p-10">
+          <div className="flex items-start justify-between gap-6 pb-8">
             <h2 id="credits-title" className="text-[clamp(1.6rem,3vw,2.2rem)] font-light leading-tight">
               Developer &amp; Design
             </h2>
@@ -63,7 +63,7 @@ export default function CreditsDialog() {
               </svg>
             </button>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 gap-5">
             {CREDITS.map((person) => (
               <TeamCard key={person.name} member={person} />
             ))}

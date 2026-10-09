@@ -17,14 +17,14 @@ function logoHeight(asset: string): number {
 
 export default function LogoGrid({ logos }: { logos: Logo[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-4">
       {logos.map((item) => (
-        <li key={item.name}>
+        <li key={item.name} className="border-b border-r border-line">
           <a
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="liquid-glass group flex h-full flex-col rounded-[24px] p-5 transition-transform duration-300 hover:-translate-y-px focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)]"
+            className="group flex h-full flex-col p-5 transition-colors duration-300 hover:bg-[rgba(244,238,221,0.04)] focus-visible:-outline-offset-2 focus-visible:[outline:2px_solid_var(--color-acid)] sm:p-6"
           >
             <span className="flex h-28 items-center justify-center sm:h-32">
               <img
