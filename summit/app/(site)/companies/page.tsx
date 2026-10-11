@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/config/seo";
-import SubpageHeader from "@/components/layout/SubpageHeader";
 import PageIntro from "@/components/layout/PageIntro";
 import LogoGrid from "@/components/logos/LogoGrid";
 import JoinCta from "@/components/layout/JoinCta";
 import { COMPANIES_2026 } from "@/content/summit";
-import { CONTAINER, PAGE_END } from "@/components/ui/layout";
+import { CONTAINER } from "@/components/ui/layout";
 
 const title = "Companies | NORSTEC Summit 2027";
 const description =
@@ -15,9 +14,7 @@ export const metadata: Metadata = pageMetadata({ title, description, path: "/com
 
 export default function CompaniesPage() {
   return (
-    <main className={`font-sans text-paper ${PAGE_END}`}>
-      <SubpageHeader active="/companies" />
-
+    <>
       <PageIntro label="Companies" title="The ones who made it possible">
         <p>
           NORSTEC Summit 2026 would not have happened without the companies and partners below. Thank you for
@@ -30,6 +27,6 @@ export default function CompaniesPage() {
       </section>
 
       <JoinCta />
-    </main>
+    </>
   );
 }

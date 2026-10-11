@@ -71,7 +71,7 @@ export default function MobileMenu() {
         >
           <SiteMenu active={pathname} includeHome />
           <div className={`${CONTAINER} mt-10 flex flex-col items-start gap-6`}>
-            <GlassButton href="/#contact">Contact us</GlassButton>
+            <GlassButton href="#contact">Contact us</GlassButton>
           </div>
         </div>
       </div>

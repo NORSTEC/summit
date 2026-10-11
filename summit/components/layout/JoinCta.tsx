@@ -9,7 +9,7 @@ export default function JoinCta() {
         <h2 id="join-title" className="text-[clamp(1.6rem,3.4vw,2.6rem)] font-light leading-tight">
           Want to be part of NORSTEC Summit 2027?
         </h2>
-        <GlassButton href="/#contact">Contact us</GlassButton>
+        <GlassButton href="#contact">Contact us</GlassButton>
       </div>
     </section>
   );

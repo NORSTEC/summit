@@ -9,7 +9,7 @@ const HEADING = "text-sm font-extralight text-paper/60";
 const LINK = "contact-link w-fit text-base font-extralight text-paper/90 transition-colors";
 
 export default function Footer() {
-  const pages = [HOME_ITEM, ...MENU_ITEMS, { label: "Contact us", href: "/#contact" }];
+  const pages = [HOME_ITEM, ...MENU_ITEMS, { label: "Contact us", href: "#contact" }];
 
   return (
     <footer className="relative border-t border-faint font-sans text-paper">
