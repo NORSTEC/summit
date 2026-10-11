@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/config/seo";
-import SubpageHeader from "@/components/layout/SubpageHeader";
 import PageIntro from "@/components/layout/PageIntro";
 import JoinCta from "@/components/layout/JoinCta";
 import { ABOUT } from "@/content/summit";
-import { BODY, CONTAINER, H2, PAGE_END, SECTION } from "@/components/ui/layout";
+import { BODY, CONTAINER, H2, SECTION } from "@/components/ui/layout";
 
 const title = "About us | NORSTEC Summit 2027";
 const description =
@@ -14,9 +13,7 @@ export const metadata: Metadata = pageMetadata({ title, description, path: "/abo
 
 export default function AboutPage() {
   return (
-    <main className={`font-sans text-paper ${PAGE_END}`}>
-      <SubpageHeader active="/about" />
-
+    <>
       <PageIntro label="About us" title={ABOUT.title}>
         {ABOUT.intro.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -57,6 +54,6 @@ export default function AboutPage() {
       </section>
 
       <JoinCta />
-    </main>
+    </>
   );
 }

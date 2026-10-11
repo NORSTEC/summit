@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/config/seo";
-import SubpageHeader from "@/components/layout/SubpageHeader";
 import PageIntro from "@/components/layout/PageIntro";
 import LogoGrid from "@/components/logos/LogoGrid";
 import { ORGANIZATIONS } from "@/content/summit";
-import { CONTAINER, PAGE_END } from "@/components/ui/layout";
+import { CONTAINER } from "@/components/ui/layout";
 
 const title = "Organizations | NORSTEC Summit 2027";
 const description =
@@ -14,9 +13,7 @@ export const metadata: Metadata = pageMetadata({ title, description, path: "/org
 
 export default function OrganizationsPage() {
   return (
-    <main className={`font-sans text-paper ${PAGE_END}`}>
-      <SubpageHeader active="/organizations" />
-
+    <>
       <PageIntro label="Organizations" title="Technical organizations">
         <p>
           From Tromsø in the north to Stavanger in the south, student communities are developing rockets,
@@ -29,6 +26,6 @@ export default function OrganizationsPage() {
       <section aria-label="Organizations in NORSTEC" className={`${CONTAINER} mt-10`}>
         <LogoGrid logos={ORGANIZATIONS} />
       </section>
-    </main>
+    </>
   );
 }

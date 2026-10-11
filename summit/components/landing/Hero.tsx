@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import GlassButton from "@/components/buttons/GlassButton";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import Dot from "@/components/ui/Dot";
@@ -14,6 +15,9 @@ interface CountdownUnit {
 }
 
 export default function Hero() {
+    // The hero is on every page; only the front page uses it as the page's <h1>.
+    const isHome = usePathname() === "/";
+    const Title = isHome ? "h1" : "p";
     const [remainingMs, setRemainingMs] = useState<number | null>(null);
 
     useEffect(() => {
@@ -22,6 +26,23 @@ export default function Hero() {
         const intervalId = window.setInterval(tick, 1000);
         return () => window.clearInterval(intervalId);
     }, []);
+
+    // Countdown in the browser tab on the front page only. Done client-side so search
+    // results keep the static title from the metadata instead of a stale day count.
+    const daysLeft = remainingMs === null ? null : Math.floor(remainingMs / 86_400_000);
+    const isToday = remainingMs === 0;
+    useEffect(() => {
+        if (!isHome || daysLeft === null) return;
+        const tabTitle = isToday ? "Today! | NORSTEC Summit 2027" : `${daysLeft} Days | NORSTEC Summit 2027`;
+        const apply = () => {
+            if (document.title !== tabTitle) document.title = tabTitle;
+        };
+        apply();
+        // Next.js writes the metadata title after navigation/hydration — re-apply when it does.
+        const observer = new MutationObserver(apply);
+        observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+        return () => observer.disconnect();
+    }, [isHome, daysLeft, isToday]);
 
     const isMounted = remainingMs !== null;
     const timeLeft = remainingMs ?? 0;
@@ -80,9 +101,9 @@ export default function Hero() {
 
                     </div>
 
-                    <h1 className="m-0 font-sans text-[clamp(2.8rem,12vw,8.4rem)] font-extralight uppercase leading-[0.92] tracking-[0.01em]">
+                    <Title className="m-0 font-sans text-[clamp(2.8rem,12vw,8.4rem)] font-extralight uppercase leading-[0.92] tracking-[0.01em]">
                         Summit <span className="font-light text-dim">2027</span>
-                    </h1>
+                    </Title>
 
                     <div className="flex flex-col items-start gap-3">
                         <GlassButton href="#contact">Contact us</GlassButton>

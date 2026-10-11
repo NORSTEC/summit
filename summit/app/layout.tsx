@@ -4,7 +4,6 @@ import type { Metadata, Viewport } from "next";
 import HeatmapBackground from "@/components/heatmap/HeatmapBackground";
 import Footer from "@/components/footer/Footer";
 import MobileMenu from "@/components/menu/MobileMenu";
-import { SUMMIT_DATE } from "@/config/summit";
 import { ROOT_METADATA, SITE_DESCRIPTION, pageMetadata } from "@/config/seo";
 
 const jost = Jost({
@@ -27,33 +26,22 @@ const GRAIN_STYLE: React.CSSProperties = {
   backgroundSize: "140px 140px",
 };
 
-// Rebuild the metadata at most once an hour so the day count in the title stays current.
-export const revalidate = 3600;
-
 export const viewport: Viewport = {
   themeColor: "#141a3a",
   colorScheme: "dark",
 };
 
-export function generateMetadata(): Metadata {
-  const MS_PER_DAY = 1000 * 60 * 60 * 24;
-  const msLeft = SUMMIT_DATE.getTime() - Date.now();
-  // Same count as the hero timer: whole days left (rounded down); "Today!" on the day itself.
-  const days = Math.max(0, Math.floor(msLeft / MS_PER_DAY));
-  const isToday = msLeft <= 0 && msLeft > -MS_PER_DAY;
-  const title = isToday ? "Today! | NORSTEC Summit 2027" : `${days} Days | NORSTEC Summit 2027`;
-
-  return {
-    ...ROOT_METADATA,
-    // The browser tab counts down; link previews get a stable title.
-    ...pageMetadata({
-      title,
-      description: SITE_DESCRIPTION,
-      path: "/",
-      shareTitle: "NORSTEC Summit 2027 · 11 March, Trondheim Spektrum",
-    }),
-  };
-}
+// Static title for search results and link previews — a day count here would go stale in
+// Google's index (it caches titles for days). The browser tab still counts down: the hero
+// updates document.title on the front page (see components/landing/Hero.tsx).
+export const metadata: Metadata = {
+  ...ROOT_METADATA,
+  ...pageMetadata({
+    title: "NORSTEC Summit 2027 – 11 March, Trondheim Spektrum",
+    description: SITE_DESCRIPTION,
+    path: "/",
+  }),
+};
 
 export default function RootLayout({
                                      children,
