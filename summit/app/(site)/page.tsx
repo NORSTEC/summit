@@ -1,4 +1,4 @@
-import TeamSection from "@/components/team/TeamSection";
+import SummitIntro from "@/components/landing/SummitIntro";
 import Faq from "@/components/faq/Faq";
 import StructuredData from "@/components/seo/StructuredData";
 
@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <>
       <StructuredData />
-      <TeamSection />
+      <SummitIntro />
       <Faq />
     </>
   );

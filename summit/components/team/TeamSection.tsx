@@ -1,19 +1,17 @@
 import { TEAM } from "@/content/summit";
-import { BODY, CONTAINER, H2, SECTION } from "@/components/ui/layout";
+import PageIntro from "@/components/layout/PageIntro";
 import TeamCarousel from "@/components/team/TeamCarousel";
 
+// Top of /about: page heading (h1), intro text and the endless team carousel.
 export default function TeamSection() {
   return (
-    <section aria-labelledby="team-title" className={`relative font-sans text-paper ${SECTION}`}>
-      <div className={CONTAINER}>
-        <h2 id="team-title" className={H2}>
-          Team NORSTEC Summit 2027
-        </h2>
-        <p className={`mt-6 ${BODY}`}>
+    <section className="relative font-sans text-paper">
+      <PageIntro label="About us" title="Team NORSTEC Summit 2027">
+        <p>
           The NORSTEC Summit team is dedicated to organizing and executing our annual summit, which brings
           together space enthusiasts, professionals, and students from across Norway.
         </p>
-      </div>
+      </PageIntro>
       <div className="mt-10">
         <TeamCarousel members={TEAM} />
       </div>
