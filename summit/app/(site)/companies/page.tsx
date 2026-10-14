@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/config/seo";
 import PageIntro from "@/components/layout/PageIntro";
 import LogoGrid from "@/components/logos/LogoGrid";
-import JoinCta from "@/components/layout/JoinCta";
 import { COMPANIES_2026 } from "@/content/summit";
 import { CONTAINER } from "@/components/ui/layout";
 
@@ -25,8 +24,6 @@ export default function CompaniesPage() {
       <section aria-label="Companies and partners of NORSTEC Summit 2026" className={`${CONTAINER} mt-10`}>
         <LogoGrid logos={COMPANIES_2026} />
       </section>
-
-      <JoinCta />
     </>
   );
 }
