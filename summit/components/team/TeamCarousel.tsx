@@ -16,6 +16,7 @@ const COPIES = 3; // the list is repeated so it loops endlessly in both directio
  *  - drifts slowly on its own (off for prefers-reduced-motion)
  *  - drag/swipe with touch or mouse, with inertia; vertical swipes still scroll the page
  *  - horizontal trackpad / shift-wheel scrolling
+ *  - pauses while a mouse hovers it, so the mail / LinkedIn buttons are easy to click
  */
 export default function TeamCarousel({ members }: { members: TeamMember[] }) {
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -36,6 +37,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
     let wheelPending = 0; // trackpad/wheel distance still to apply, smoothed over frames
     let frame = 0;
     let suppressClick = false;
+    let hovering = false; // mouse over the carousel → no auto-drift
     let drag: {
       id: number;
       startX: number;
@@ -84,7 +86,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
           velocity *= Math.pow(FRICTION, dt / 16);
           autoFactor = 0;
           pause();
-        } else if (!reduceMotion && now > pausedUntil) {
+        } else if (!reduceMotion && !hovering && now > pausedUntil) {
           velocity = 0;
           autoFactor = Math.min(1, autoFactor + dt / EASE_IN_MS);
           // ease-in-out so the drift starts and settles smoothly
@@ -174,15 +176,31 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
       pause();
     };
 
-    // Keyboard users: bring the focused card into view.
+    // Keyboard users: bring the focused card into view. Only for keyboard focus — a mouse
+    // click also focuses the link, and moving the card then would pull the link away
+    // from under the cursor so the click never lands.
     const onFocusIn = (event: FocusEvent) => {
-      const card = (event.target as HTMLElement).closest<HTMLElement>("[data-card]");
+      const target = event.target as HTMLElement;
+      if (!target.matches(":focus-visible")) return;
+      const card = target.closest<HTMLElement>("[data-card]");
       const first = track.querySelector<HTMLElement>("[data-card]");
       if (!card || !first) return;
       velocity = 0;
+      wheelPending = 0;
+      pause();
+      const cardBox = card.getBoundingClientRect();
+      const viewBox = viewport.getBoundingClientRect();
+      if (cardBox.left >= viewBox.left && cardBox.right <= viewBox.right) return; // already fully visible
       offset = wrap(loopWidth + card.offsetLeft - first.offsetLeft);
       render();
-      pause();
+    };
+
+    // Hold the drift while a mouse is over the carousel, so the buttons are easy to hit.
+    const onPointerEnter = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") hovering = true;
+    };
+    const onPointerLeave = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") hovering = false;
     };
 
     const onResize = () => {
@@ -202,6 +220,8 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
     viewport.addEventListener("click", onClick, true);
     viewport.addEventListener("wheel", onWheel, { passive: false });
     viewport.addEventListener("focusin", onFocusIn);
+    viewport.addEventListener("pointerenter", onPointerEnter);
+    viewport.addEventListener("pointerleave", onPointerLeave);
     window.addEventListener("resize", onResize);
     frame = requestAnimationFrame(tick);
 
@@ -214,6 +234,8 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
       viewport.removeEventListener("click", onClick, true);
       viewport.removeEventListener("wheel", onWheel);
       viewport.removeEventListener("focusin", onFocusIn);
+      viewport.removeEventListener("pointerenter", onPointerEnter);
+      viewport.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("resize", onResize);
     };
   }, [members.length]);
