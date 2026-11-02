@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- images come from an external CDN with their own sizing */
 import { imageUrl, type TeamMember } from "@/content/summit";
+import FlipPhoto from "@/components/team/FlipPhoto";
+import { GLOW_TILE, GLOW_TILE_LIGHTS } from "@/components/team/glow";
 
 // Round liquid-glass icon buttons, like the other buttons on the site.
 const ICON_LINK =
@@ -11,13 +13,21 @@ const ICON_LINK =
  * `decorative` is for the duplicated copies in the looping carousel (hidden from
  * screen readers and the tab order).
  */
-export default function TeamCard({ member, decorative = false }: { member: TeamMember; decorative?: boolean }) {
+export default function TeamCard({
+  member,
+  decorative = false,
+  flippable = false,
+}: {
+  member: TeamMember;
+  decorative?: boolean;
+  /** In the carousel: the photo flips over to reveal Timmus (launch-party easter egg). */
+  flippable?: boolean;
+}) {
   const tabIndex = decorative ? -1 : undefined;
-  return (
-    <article className="h-full">
-      {member.image ? (
+  const crop = member.imageRect ? `rect=${member.imageRect}&` : "";
+  const photo = member.image ? (
         <img
-          src={imageUrl(member.image, "w=600&h=600&fit=crop")}
+          src={imageUrl(member.image, `${crop}w=600&h=600&fit=crop`)}
           alt={decorative ? "" : `Photo of ${member.name}`}
           width={600}
           height={600}
@@ -28,6 +38,15 @@ export default function TeamCard({ member, decorative = false }: { member: TeamM
         />
       ) : (
         <InitialsTile name={member.name} />
+      );
+  return (
+    <article className="h-full">
+      {flippable ? (
+        <FlipPhoto name={member.name} decorative={decorative}>
+          {photo}
+        </FlipPhoto>
+      ) : (
+        photo
       )}
       <div className="pt-4">
         <h3 className="text-lg font-light leading-snug">{member.name}</h3>
@@ -65,11 +84,8 @@ function InitialsTile({ name }: { name: string }) {
   const parts = name.split(" ").filter(Boolean);
   const initials = `${parts[0]?.[0] ?? ""}${parts.length > 1 ? parts[parts.length - 1][0] : ""}`.toUpperCase();
   return (
-    <div
-      aria-hidden="true"
-      className="relative flex aspect-square w-full items-center justify-center overflow-hidden bg-[#141a3a]"
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_35%_40%,rgba(34,182,127,0.55),transparent_70%),radial-gradient(45%_45%_at_68%_32%,rgba(216,242,74,0.35),transparent_70%),radial-gradient(50%_50%_at_60%_72%,rgba(255,126,168,0.4),transparent_70%)] blur-[18px]" />
+    <div aria-hidden="true" className={GLOW_TILE}>
+      <div className={GLOW_TILE_LIGHTS} />
       <span className="relative text-[clamp(3.5rem,9vw,5.5rem)] font-extralight uppercase tracking-[0.02em] text-paper">
         {initials}
       </span>
