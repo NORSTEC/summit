@@ -38,6 +38,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
     let frame = 0;
     let suppressClick = false;
     let hovering = false; // mouse over the carousel → no auto-drift
+    let flippedCards = 0; // cards currently showing Timmus → no auto-drift
     let drag: {
       id: number;
       startX: number;
@@ -86,7 +87,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
           velocity *= Math.pow(FRICTION, dt / 16);
           autoFactor = 0;
           pause();
-        } else if (!reduceMotion && !hovering && now > pausedUntil) {
+        } else if (!reduceMotion && !hovering && !flippedCards && now > pausedUntil) {
           velocity = 0;
           autoFactor = Math.min(1, autoFactor + dt / EASE_IN_MS);
           // ease-in-out so the drift starts and settles smoothly
@@ -195,6 +196,12 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
       render();
     };
 
+    // A card flipped to (or back from) Timmus.
+    const onCardFlip = (event: Event) => {
+      flippedCards = Math.max(0, flippedCards + ((event as CustomEvent<boolean>).detail ? 1 : -1));
+      pause();
+    };
+
     // Hold the drift while a mouse is over the carousel, so the buttons are easy to hit.
     const onPointerEnter = (event: PointerEvent) => {
       if (event.pointerType === "mouse") hovering = true;
@@ -220,6 +227,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
     viewport.addEventListener("click", onClick, true);
     viewport.addEventListener("wheel", onWheel, { passive: false });
     viewport.addEventListener("focusin", onFocusIn);
+    viewport.addEventListener("cardflip", onCardFlip);
     viewport.addEventListener("pointerenter", onPointerEnter);
     viewport.addEventListener("pointerleave", onPointerLeave);
     window.addEventListener("resize", onResize);
@@ -234,6 +242,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
       viewport.removeEventListener("click", onClick, true);
       viewport.removeEventListener("wheel", onWheel);
       viewport.removeEventListener("focusin", onFocusIn);
+      viewport.removeEventListener("cardflip", onCardFlip);
       viewport.removeEventListener("pointerenter", onPointerEnter);
       viewport.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("resize", onResize);
@@ -254,7 +263,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
           <ul key={copy} aria-hidden={copy !== 0 ? true : undefined} className="flex shrink-0">
             {members.map((member) => (
               <li key={member.name} data-card className="w-[clamp(220px,62vw,290px)] shrink-0 px-2.5">
-                <TeamCard member={member} decorative={copy !== 0} />
+                <TeamCard member={member} decorative={copy !== 0} flippable />
               </li>
             ))}
           </ul>

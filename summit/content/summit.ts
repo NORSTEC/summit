@@ -47,6 +47,8 @@ export interface TeamMember {
   linkedin?: string;
   /** Photo (Sanity asset name or local path). Leave out to show an initials tile instead. */
   image?: string;
+  /** Tighter crop "left,top,width,height" in source pixels, for photos taken further away. */
+  imageRect?: string;
 }
 
 export const TEAM: TeamMember[] = [
@@ -70,6 +72,7 @@ export const TEAM: TeamMember[] = [
     email: "hannah.bremer@norstec.no",
     linkedin: "https://www.linkedin.com/in/hannah-sj%C3%B8flot-bremer-a067ab433/",
     image: "4519d40230a75497b601d3ca902e4833be1a6016-1365x2048.jpg",
+    imageRect: "111,574,1137,1137",
   },
   {
     name: "Tobias Berland Tetik",
@@ -77,6 +80,7 @@ export const TEAM: TeamMember[] = [
     email: "tobias.tetik@norstec.no",
     linkedin: "https://www.linkedin.com/in/tobias-berland-tetik-6512a8390/",
     image: "962e64d3cc961bf4ea85fa5e0eedd74f3316a48b-1365x2048.jpg",
+    imageRect: "84,448,1241,1241",
   },
   {
     name: "Jonas Kloster",
