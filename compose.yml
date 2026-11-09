@@ -1,0 +1,4 @@
+services:
+  web:
+    build: summit/
+    ports: [3010:3010]
