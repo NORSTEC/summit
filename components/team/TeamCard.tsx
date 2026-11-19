@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- images come from an external CDN with their own sizing */
 import { imageUrl, type TeamMember } from "@/content/summit";
-import FlipPhoto from "@/components/team/FlipPhoto";
 import { GLOW_TILE, GLOW_TILE_LIGHTS } from "@/components/team/glow";
 
 // Round liquid-glass icon buttons, like the other buttons on the site.
@@ -16,12 +15,9 @@ const ICON_LINK =
 export default function TeamCard({
   member,
   decorative = false,
-  flippable = false,
 }: {
   member: TeamMember;
   decorative?: boolean;
-  /** In the carousel: the photo flips over to reveal Timmus (launch-party easter egg). */
-  flippable?: boolean;
 }) {
   const tabIndex = decorative ? -1 : undefined;
   const crop = member.imageRect ? `rect=${member.imageRect}&` : "";
@@ -41,13 +37,7 @@ export default function TeamCard({
       );
   return (
     <article className="h-full">
-      {flippable ? (
-        <FlipPhoto name={member.name} decorative={decorative}>
-          {photo}
-        </FlipPhoto>
-      ) : (
-        photo
-      )}
+      {photo}
       <div className="pt-4">
         <h3 className="text-lg font-light leading-snug">{member.name}</h3>
         <p className="mt-0.5 text-sm font-extralight text-paper/70">{member.role}</p>
