@@ -9,7 +9,7 @@ import { SECTION } from "@/components/ui/layout";
 /**
  * Shared frame for every page. Hero, video, the big menu and the contact form stay
  * mounted when you switch page — only {children} (the content under the menu) changes,
- * and the menu links keep your scroll position. See template.tsx for the transition.
+ * and desktop menu links land on the new content. See template.tsx for the transition.
  */
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (

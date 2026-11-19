@@ -229,6 +229,14 @@
   }
 }
 
+/* Navigation needs a denser tint over photos and moving content.
+   Keep the glass edge and highlights without letting the page compete with the links. */
+.menu-surface {
+  background:
+    linear-gradient(180deg, rgba(244, 238, 221, 0.06), rgba(244, 238, 221, 0.02)),
+    rgba(14, 10, 26, 0.97);
+}
+
 /* Performance: inside the moving team carousel, skip the backdrop blur on the glass
    icon buttons. Behind them is only the smooth page gradient, so they look the same —
    but a moving backdrop-filter is recomputed every frame (66 buttons) and makes the

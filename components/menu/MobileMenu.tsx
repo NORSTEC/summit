@@ -44,7 +44,7 @@ export default function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="liquid-glass-strong fixed right-[clamp(20px,4vw,40px)] top-5 z-[60] h-12 w-12 cursor-pointer rounded-full text-paper transition-transform duration-300 active:scale-95 focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)]"
+        className="liquid-glass-strong menu-surface fixed right-[clamp(20px,4vw,40px)] top-5 z-[60] h-12 w-12 cursor-pointer rounded-full text-paper transition-transform duration-300 active:scale-95 focus-visible:outline-offset-[3px] focus-visible:[outline:2px_solid_var(--color-acid)]"
       >
         <span aria-hidden="true" className={`${LINE} ${open ? "translate-y-0 rotate-45" : "-translate-y-[3.5px]"}`} />
         <span aria-hidden="true" className={`${LINE} ${open ? "translate-y-0 -rotate-45" : "translate-y-[3.5px]"}`} />
@@ -60,7 +60,7 @@ export default function MobileMenu() {
           // Close as soon as a link inside is followed.
           if ((event.target as HTMLElement).closest("a")) setMenu(false);
         }}
-        className={`fixed inset-0 z-50 overflow-y-auto bg-[linear-gradient(180deg,rgba(27,42,107,0.92),rgba(20,26,58,0.94)_55%,rgba(14,10,26,0.96))] font-sans text-paper backdrop-blur-[24px] transition-opacity duration-300 motion-reduce:transition-none ${
+        className={`fixed inset-0 z-50 overflow-y-auto bg-[linear-gradient(180deg,#1b2a6b,#141a3a_55%,#0e0a1a)] font-sans text-paper backdrop-blur-[24px] transition-opacity duration-300 motion-reduce:transition-none ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
