@@ -11,11 +11,14 @@ export default function SiteMenu({
   active,
   includeHome = false,
   scroll,
+  contentAnchor = false,
 }: {
   active?: string;
   includeHome?: boolean;
   /** false = keep the scroll position when navigating (desktop in-page menu). */
   scroll?: boolean;
+  /** Desktop navigation lands on the new content below the large menu. */
+  contentAnchor?: boolean;
 }) {
   const items = includeHome ? [HOME_ITEM, ...MENU_ITEMS] : MENU_ITEMS;
   return (
@@ -26,7 +29,7 @@ export default function SiteMenu({
           return (
             <li key={item.href} className="border-b border-faint">
               <Link
-                href={item.href}
+                href={contentAnchor ? `${item.href}#page-content` : item.href}
                 scroll={scroll}
                 aria-current={isActive ? "page" : undefined}
                 className="group block focus-visible:outline-none"
@@ -42,8 +45,8 @@ export default function SiteMenu({
                     }`}
                   />
                   <span
-                    className={`order-1 inline-block w-fit origin-bottom-left text-[clamp(2.25rem,10vw,6.2rem)] font-extralight uppercase leading-[1.08] tracking-[0.01em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-visible:underline group-focus-visible:decoration-acid group-focus-visible:decoration-1 group-focus-visible:underline-offset-8 motion-reduce:transition-none ${
-                      isActive ? "-skew-x-12" : "group-hover:-skew-x-12 group-focus-visible:-skew-x-12"
+                    className={`order-1 inline-block w-fit origin-bottom-left text-[clamp(2.25rem,10vw,6.2rem)] font-extralight uppercase leading-[1.08] tracking-[0.01em] transition-[transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-visible:underline group-focus-visible:decoration-acid group-focus-visible:decoration-1 group-focus-visible:underline-offset-8 motion-reduce:transition-none ${
+                      isActive ? "-skew-x-12 text-emerald" : "group-hover:-skew-x-12 group-focus-visible:-skew-x-12"
                     }`}
                   >
                     {item.label}

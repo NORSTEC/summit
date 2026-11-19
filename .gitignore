@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Raw aftermovie (214 MB, over GitHub's 100 MB limit) — the site uses public/videos/summit-2026-aftermovie.mp4
 /public/SUMMIT 2026 Etterfilm (kort).mp4
+
+# Local IDE settings
+/.idea/

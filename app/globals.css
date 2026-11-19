@@ -229,6 +229,14 @@
   }
 }
 
+/* Navigation needs a denser tint over photos and moving content.
+   Keep the glass edge and highlights without letting the page compete with the links. */
+.menu-surface {
+  background:
+    linear-gradient(180deg, rgba(244, 238, 221, 0.06), rgba(244, 238, 221, 0.02)),
+    rgba(14, 10, 26, 0.97);
+}
+
 /* Performance: inside the moving team carousel, skip the backdrop blur on the glass
    icon buttons. Behind them is only the smooth page gradient, so they look the same —
    but a moving backdrop-filter is recomputed every frame (66 buttons) and makes the
@@ -236,19 +244,4 @@
 [data-carousel] .liquid-glass {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-}
-
-/* Timmus easter egg on the team cards (launch-party bingo): the photo just flips over. */
-.flip-card { perspective: 1100px; -webkit-tap-highlight-color: transparent; }
-.flip-inner {
-  position: relative;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  transition: transform 600ms cubic-bezier(0.45, 0, 0.2, 1);
-}
-.flip-card[data-flipped="true"] .flip-inner { transform: rotateY(180deg); }
-.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(0deg); }
-.flip-back { position: absolute; inset: 0; transform: rotateY(180deg); }
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner { transition-duration: 1ms; }
 }

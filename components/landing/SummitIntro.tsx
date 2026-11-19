@@ -5,7 +5,7 @@ import { BODY, CONTAINER, H2, SECTION } from "@/components/ui/layout";
 export default function SummitIntro() {
   return (
     <section aria-labelledby="summit-intro-title" className={SECTION}>
-      <div className={CONTAINER}>
+      <div id="page-content" tabIndex={-1} className={`${CONTAINER} scroll-mt-28 outline-none`}>
         <h2 id="summit-intro-title" className={H2}>
           {ABOUT.title}
         </h2>
