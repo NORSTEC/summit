@@ -8,7 +8,7 @@ import { SITE_URL } from "@/config/summit";
 export const SITE_NAME = "NORSTEC Summit";
 
 export const SITE_DESCRIPTION =
-  "NORSTEC Summit 2027 is Norway’s largest student-driven meeting place for the space industry – an expo, talks and panel discussions at Trondheim Spektrum on 11 March 2027.";
+  "NORSTEC Summit 2027 is Norway’s largest student-driven meeting place for the space industry – an expo, talks and panel discussions at Sluppen Arena on 11 March 2027.";
 
 export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/norstecsummit/",
@@ -18,7 +18,7 @@ export const SOCIAL_LINKS = {
 
 export const SUMMIT_EMAIL = "summit@norstec.no";
 
-export const SHARE_IMAGE_ALT = "NORSTEC Summit 2027 – 11 March 2027, Trondheim Spektrum";
+export const SHARE_IMAGE_ALT = "NORSTEC Summit 2027 – 11 March 2027, Sluppen Arena";
 
 export function pageMetadata({
   title,
@@ -67,7 +67,7 @@ export const ROOT_METADATA: Metadata = {
     "romfart",
     "romindustri",
     "studentkonferanse",
-    "Trondheim Spektrum",
+    "Sluppen Arena",
     "Trondheim",
     "space careers",
   ],

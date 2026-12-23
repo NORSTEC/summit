@@ -212,7 +212,7 @@ export const ABOUT = {
     "² European Commission (2025): Impact Assessment for Space Sector",
   ],
   facts: [
-    { value: "11 March 2027", label: "Trondheim Spektrum" },
+    { value: "11 March 2027", label: "Sluppen Arena" },
     { value: "500+", label: "Students in NORSTEC" },
     { value: "9", label: "Technical organizations" },
   ],
@@ -237,7 +237,7 @@ export const FAQ: FaqItem[] = [
   {
     question: "When and where will the NORSTEC Summit 2027 take place?",
     answer: [
-      "The NORSTEC Summit 2027 will take place at Trondheim Spektrum, in Trondheim, Norway, on 11 March 2027.",
+      "The NORSTEC Summit 2027 will take place at Sluppen Arena, in Trondheim, Norway, on 11 March 2027.",
     ],
   },
   {

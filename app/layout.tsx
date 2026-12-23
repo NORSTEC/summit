@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   ...ROOT_METADATA,
   ...pageMetadata({
-    title: "NORSTEC Summit 2027 – 11 March, Trondheim Spektrum",
+    title: "NORSTEC Summit 2027 – 11 March, Sluppen Arena",
     description: SITE_DESCRIPTION,
     path: "/",
   }),

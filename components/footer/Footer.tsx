@@ -20,7 +20,7 @@ export default function Footer() {
         <p className="mt-4 text-lg font-extralight text-paper/80">
           {SUMMIT_DATE_LABEL}
           <Dot />
-          Trondheim Spektrum
+          Sluppen Arena
         </p>
 
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">

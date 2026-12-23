@@ -19,11 +19,11 @@ const event = {
   inLanguage: "en",
   location: {
     "@type": "Place",
-    name: "Trondheim Spektrum",
+    name: "Sluppen Arena",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Klostergata 90",
-      postalCode: "7030",
+      streetAddress: "Sluppenvegen 9",
+      postalCode: "7037",
       addressLocality: "Trondheim",
       addressCountry: "NO",
     },

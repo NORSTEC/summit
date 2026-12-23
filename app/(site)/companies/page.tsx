@@ -7,7 +7,7 @@ import { CONTAINER } from "@/components/ui/layout";
 
 const title = "Companies | NORSTEC Summit 2027";
 const description =
-  "The companies and partners who made NORSTEC Summit 2026 possible – and how your company can be part of NORSTEC Summit 2027 at Trondheim Spektrum.";
+  "The companies and partners who made NORSTEC Summit 2026 possible – and how your company can be part of NORSTEC Summit 2027 at Sluppen Arena.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/companies" });
 

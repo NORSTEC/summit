@@ -31,5 +31,6 @@ Use the repository root as the project root. In Vercel, remove the previous `sum
 - Page routes: `app/(site)/`.
 - Shared desktop and mobile navigation: `components/menu/`.
 - Theme and shared styles: `app/globals.css`.
+- The rotating drawing of Sluppen Arena behind the hero: `components/arena/`. It shows the outside, with the searchlights switched off, until `INSIDE_FROM` in `config/summit.ts`, then the inside with the searchlights on. Add `?v=outside` or `?v=inside` to the address to preview either one.
 
 On desktop, menu links land at `#page-content`. A compact glass navigation appears after the large menu scrolls out of view. The active page is marked in green with the NORSTEC star.
