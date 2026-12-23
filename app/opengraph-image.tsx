@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 // Link preview image (Facebook, LinkedIn, Slack, iMessage, Discord …) — 1200×630,
 // generated at build time in the site's own style. Applies to every page.
-export const alt = "NORSTEC Summit 2027 – 11 March 2027, Trondheim Spektrum";
+export const alt = "NORSTEC Summit 2027 – 11 March 2027, Sluppen Arena";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,7 +39,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", alignItems: "center", fontSize: 36, fontWeight: 300, color: "rgba(244,238,221,0.85)" }}>
             11 March 2027
             <div style={{ display: "flex", width: 9, height: 9, margin: "-6px 20px 0", borderRadius: 9999, background: "rgba(244,238,221,0.4)" }} />
-            Trondheim Spektrum
+            Sluppen Arena
           </div>
 
           <div style={{ display: "flex", fontSize: 172, fontWeight: 200, letterSpacing: 2, lineHeight: 0.9 }}>

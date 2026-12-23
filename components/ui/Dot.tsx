@@ -1,4 +1,4 @@
-// Separator dot for "11 March 2027 · Trondheim Spektrum" and the footer: a small round dot
+// Separator dot for "11 March 2027 · Sluppen Arena" and the footer: a small round dot
 // in the timer colon's faint colour. Drawn with CSS so it sits centred on every device.
 export default function Dot({ className = "mx-2.5" }: { className?: string }) {
   return (
